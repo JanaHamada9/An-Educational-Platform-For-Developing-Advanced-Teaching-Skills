@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Educational Platform For Developing Advanced Teaching Skills</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+           <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">An Educational Platform For Developing Advanced Teaching Skills</a>
+   <!-- menu -->
+            <button class="menu" id="menu">
+    <span></span>
+    <span></span>
+    <span></span>
+    </button>
+
+            <ul class="nav-links">
+                <li><a href="#home-page" id="home-link" class="nav-link active">Home</a></li>
+                <li><a href="#courses-page" id="courses-link" class="nav-link">Courses</a></li>
+                <li><a href="#about-page" id="about-link" class="nav-link">About Us</a></li>
+                <li><a href="#" id="auth-link" class="nav-link">Login</a></li>
+                <li>
+                    <button class="theme-toggle" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Page -->
+<div class="page-content" id="auth-page">
+    <div class="auth-container">
+        <div class="auth-header">
+            <h2>Welcome Back</h2>
+            <p>Sign in to your account or recover your account</p>
+        </div>
+
+        <div class="success-message" id="success-message">
+            Account recovery instructions have been sent to your email!
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" id="login-tab">Login</div>
+            <div class="tab" id="recover-tab">Recover Account</div>
+        </div>
+
+        <!-- Login Form -->
+        <div class="tab-content active" id="login-form">
+            <div class="form-group">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="Enter your password">
+            </div>
+            <button class="btn" id="login-btn">Login</button>
+            <div class="form-footer">
+                <a href="#" id="switch-to-recover">Forgot your password?</a>
+            </div>
+        </div>
+
+        <!-- Account Recovery Form -->
+        <div class="tab-content" id="recover-form">
+            <div class="form-group">
+                <label for="recover-email">Email</label>
+                <input type="email" id="recover-email" placeholder="Enter your registered email">
+            </div>
+            
+            <p class="recovery-info">
+                Enter your email address and we'll send you account recovery instructions.
+            </p>
+            <button class="btn" id="recover-btn">Send Recovery Instructions</button>
+            <div class="form-footer">
+                <a href="#" id="switch-to-login">Back to login</a>
+            </div>
+        </div>
+    </div>
+</div>
+                    <script src="main.js"></script>
+
+
+
+</body>
+</html>

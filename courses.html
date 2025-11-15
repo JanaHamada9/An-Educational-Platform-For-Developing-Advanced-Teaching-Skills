@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Educational Platform For Developing Advanced Teaching Skills</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.html">
+    <link rel="stylesheet" href="style.css">
+   <style>
+/* نظام الصفحات لـ courses.html */
+.page-content {
+    min-height: calc(100vh - 80px);
+    padding: 20px;
+    max-width: 1200px;
+    margin: 80px auto 0; /* المسافة من تحت النافبار */
+}
+
+/* صفحة الكورسات الرئيسية */
+#courses-page {
+    display: block;
+    margin-bottom: 50px;
+    width: 100%;
+}
+
+/* أقسام الكورسات الفردية */
+.Course-section {
+    display: none;
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 30px;
+    margin-top: 20px;
+    box-shadow: var(--card-shadow);
+    width: 100%;
+}
+
+.Course-section.active {
+    display: block;
+}
+
+.courses-hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    box-shadow: var(--card-shadow);
+}
+
+.courses-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* باقي الـ CSS يفضل كما هو */
+.course-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.course-image {
+    height: 180px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 4rem;
+}
+
+.course-content {
+    padding: 25px;
+}
+
+.course-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.course-content p {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.course-duration, .course-level {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+}
+
+.course-duration i, .course-level i {
+    color: var(--primary-color);
+}
+
+.view-content-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.view-content-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(52, 152, 219, 0.3);
+}
+
+.course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.course-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.course-icon {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.course-header h2 {
+    font-size: 1.8rem;
+    color: var(--text-color);
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 5px;
+}
+
+.back-btn:hover {
+    background: var(--bg-color);
+    transform: translateX(-5px);
+}
+
+/* Course Modules Accordion */
+.course-modules {
+    margin-bottom: 30px;
+}
+
+.module-item {
+    margin-bottom: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.module-header {
+    padding: 18px 20px;
+    background: var(--bg-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    border-right: 4px solid transparent;
+}
+
+.module-header:hover {
+    background: var(--border-color);
+    border-right-color: var(--primary-color);
+}
+
+.module-header.active {
+    background: var(--primary-color);
+    color: white;
+    border-right-color: var(--secondary-color);
+}
+
+.module-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.module-icon {
+    font-size: 1.2rem;
+}
+
+.module-toggle {
+    transition: all 0.3s ease;
+}
+
+.module-header.active .module-toggle {
+    transform: rotate(180deg);
+}
+
+.module-content {
+    display: none;
+    background: var(--card-bg);
+}
+
+.module-content.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.module-content-inner {
+    padding: 25px;
+    border-left: 3px solid var(--primary-color);
+    background: var(--bg-color);
+    line-height: 1.5rem;
+}
+
+.nested-module .module-content-inner {
+    background: var(--card-bg);
+    padding: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+   </style>
+
+</head>
+<body>
+        <!-- Navbar -->
+       <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">An Educational Platform For Developing Advanced Teaching Skills</a>
+   <!-- menu -->
+            <button class="menu" id="menu">
+    <span></span>
+    <span></span>
+    <span></span>
+    </button>
+
+            <ul class="nav-links">
+                <li><a href="#home-page" id="home-link" class="nav-link active">Home</a></li>
+                <li><a href="#courses-page" id="courses-link" class="nav-link">Courses</a></li>
+                <li><a href="#about-page" id="about-link" class="nav-link">About Us</a></li>
+                <li><a href="#" id="auth-link" class="nav-link">Login</a></li>
+                <li>
+                    <button class="theme-toggle" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <section class="page-content" id="courses-page">
+        <section class="courses-hero">
+                    <h1 class="animation">Our Courses</h1>
+        </section>
+
+        <div class="courses-grid">
+            <!-- Course 1 -->
+            <div class="course-card">
+                <div class="course-image">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="course-content">
+                    <h3>استراتيجيات التعليم الحديثة</h3>
+                    <p>تعلم أحدث منهجيات التعليم وتقنيات إدارة الفصل الدراسي لتحسين تجربة التعليم والتعلم.</p>
+                    <div class="course-meta">
+                        <div class="course-duration">
+                            <i class="far fa-clock"></i>
+                            <span>6 أسابيع</span>
+                        </div>
+                        <div class="course-level">
+                            <i class="fas fa-signal"></i>
+                            <span>مبتدئ</span>
+                        </div>
+                    </div>
+                    <button class="view-content-btn" data-course="1">
+                        <i class="fas fa-list-alt"></i> عرض المحتوى
+                    </button>
+                </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="course-card">
+                <div class="course-image">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="course-content">
+                    <h3>التكنولوجيا في التعليم</h3>
+                    <p>دمج التكنولوجيا بفعالية في ممارساتك التعليمية لتحسين نتائج التعلم.</p>
+                    <div class="course-meta">
+                        <div class="course-duration">
+                            <i class="far fa-clock"></i>
+                            <span>8 أسابيع</span>
+                        </div>
+                        <div class="course-level">
+                            <i class="fas fa-signal"></i>
+                            <span>متوسط</span>
+                        </div>
+                    </div>
+                    <button class="view-content-btn" data-course="2">
+                        <i class="fas fa-list-alt"></i> عرض المحتوى
+                    </button>
+                </div>
+            </div>
+
+            <!-- Course 3 -->
+            <div class="course-card">
+                <div class="course-image">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="course-content">
+                    <h3>إشراك الطلاب</h3>
+                    <p>أتقن التقنيات لزيادة مشاركة الطلاب وتحفيزهم لتحقيق أفضل النتائج التعليمية.</p>
+                    <div class="course-meta">
+                        <div class="course-duration">
+                            <i class="far fa-clock"></i>
+                            <span>4 أسابيع</span>
+                        </div>
+                        <div class="course-level">
+                            <i class="fas fa-signal"></i>
+                            <span>مبتدئ</span>
+                        </div>
+                    </div>
+                    <button class="view-content-btn" data-course="3">
+                        <i class="fas fa-list-alt"></i> عرض المحتوى
+                    </button>
+                </div>
+            </div>
+
+            <!-- Course 4 -->
+            <div class="course-card">
+                <div class="course-image">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="course-content">
+                    <h3>تطوير التفكير النقدي</h3>
+                    <p>علم الطلاب كيفية التفكير النقدي وحل المشكلات بشكل إبداعي.</p>
+                    <div class="course-meta">
+                        <div class="course-duration">
+                            <i class="far fa-clock"></i>
+                            <span>10 أسابيع</span>
+                        </div>
+                        <div class="course-level">
+                            <i class="fas fa-signal"></i>
+                            <span>متقدم</span>
+                        </div>
+                    </div>
+                    <button class="view-content-btn" data-course="4">
+                        <i class="fas fa-list-alt"></i> عرض المحتوى
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة كورس استراتيجيات التعليم الحديثة -->
+    <section class="page-content Course-section" id="Course-section-1">
+        <div class="course-header">
+            <div class="course-title">
+                <div class="course-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h2>استراتيجيات التعليم الحديثة</h2>
+            </div>
+            <button class="back-btn">
+                <i class="fas fa-arrow-right"></i> العودة للكورسات
+            </button>
+        </div>
+
+        <div class="course-modules">
+
+            <div class="module-item">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="module-icon fas fa-book"></i>
+                        <span>مقدمة في استراتيجيات التعليم الحديثة</span>
+                    </div>
+                    <div class="module-toggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="module-content-inner">
+                        <h4>مقدمة في استراتيجيات التعليم الحديثة</h4>
+                        <p>في هذا القسم، سنستكشف التطور التاريخي لاستراتيجيات التعليم وكيفية تطورها لتلبية احتياجات العصر الحديث.</p>
+                        
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-user-graduate"></i>
+                                    <span>التعليم المتمركز حول الطالب</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>التعليم المتمركز حول الطالب</h5>
+                                    <p>نهج تعليمي يركز على احتياجات الطالب وقدراته وميوله بدلاً من المنهج الثابت.</p>
+                                    <ul>
+                                        <li>مرونة في طرق التدريس والتقييم</li>
+                                        <li>أخذ آراء الطلاب في الاعتبار</li>
+                                        <li>توفير خيارات متعددة للتعلم</li>
+                                        <li>تشجيع الاستقلالية والمسؤولية</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-running"></i>
+                                    <span>التعلم النشط والمشاركة الفعالة</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>التعلم النشط والمشاركة الفعالة</h5>
+                                    <p>استراتيجيات تشجع الطلاب على المشاركة الفعالة في عملية التعلم بدلاً من التلقي السلبي.</p>
+                                    <ul>
+                                        <li>المناقشات والحوارات الصفية</li>
+                                        <li>التعلم القائم على حل المشكلات</li>
+                                        <li>العروض التقديمية للطلاب</li>
+                                        <li>الأنشطة العملية والتجارب</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-item">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="module-icon fas fa-project-diagram"></i>
+                        <span>التعلم القائم على المشاريع</span>
+                    </div>
+                    <div class="module-toggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="module-content-inner">
+                        <h4>التعلم القائم على المشاريع</h4>
+                        <p>استراتيجية تعليمية تركز على الطالب، حيث يتعلم من خلال الانخراط في مشاريع حقيقية وهادفة.</p>
+                        
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-pencil-ruler"></i>
+                                    <span>تصميم مشاريع تعليمية هادفة</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>تصميم مشاريع تعليمية هادفة</h5>
+                                    <p>كيفية تصميم مشاريع تعليمية تحقق الأهداف التعليمية وتنمي مهارات الطلاب.</p>
+                                    <ul>
+                                        <li>ربط المشاريع بالمنهج الدراسي</li>
+                                        <li>تحديد أهداف واضحة وقابلة للقياس</li>
+                                        <li>توفير خيارات متعددة للطلاب</li>
+                                        <li>دمج مهارات التفكير العليا</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-chart-bar"></i>
+                                    <span>تقييم التعلم القائم على المشاريع</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>تقييم التعلم القائم على المشاريع</h5>
+                                    <p>أساليب تقييم متنوعة تركز على عملية التعلم وليس فقط الناتج النهائي.</p>
+                                    <ul>
+                                        <li>استخدام قوائم التقييم (Rubrics)</li>
+                                        <li>التقييم الذاتي وتقييم الأقران</li>
+                                        <li>تقييم عملية العمل والتعاون</li>
+                                        <li>تقديم تغذية راجعة بناءة</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="page-content Course-section" id="Course-section-2">
+        <div class="course-header">
+            <div class="course-title">
+                <div class="course-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h2>التكنولوجيا في التعليم</h2>
+            </div>
+            <button class="back-btn">
+                <i class="fas fa-arrow-right"></i> العودة للكورسات
+            </button>
+        </div>
+
+        <div class="course-modules">
+
+            <div class="module-item">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="module-icon fas fa-tools"></i>
+                        <span>أدوات التعلم الرقمية</span>
+                    </div>
+                    <div class="module-toggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="module-content-inner">
+                        <h4>أدوات التعلم الرقمية</h4>
+                        <p>استكشف مجموعة متنوعة من الأدوات الرقمية التي يمكن استخدامها لتعزيز تجربة التعلم.</p>
+                        
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-graduation-cap"></i>
+                                    <span>منصات التعلم الإلكتروني</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>منصات التعلم الإلكتروني</h5>
+                                    <p>منصات التعلم الإلكتروني هي أنظمة متكاملة لإدارة العملية التعليمية عبر الإنترنت.</p>
+                                    <ul>
+                                        <li><strong>Moodle:</strong> منصة مفتوحة المصدر تتيح إنشاء فصول افتراضية كاملة</li>
+                                        <li><strong>Google Classroom:</strong> منصة متكاملة مع أدوات جوجل للتعاون والتقييم</li>
+                                        <li><strong>Blackboard:</strong> منصة متقدمة للتعليم العالي والتدريب المؤسسي</li>
+                                        <li><strong>Edmodo:</strong> منصة تركز على التواصل بين المعلمين والطلاب</li>
+                                    </ul>
+                                    <p>تساعد هذه المنصات في تنظيم المحتوى التعليمي، وإدارة التقييمات، وتسهيل التواصل بين المشاركين.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-poll"></i>
+                                    <span>أدوات التقييم التفاعلي</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>أدوات التقييم التفاعلي</h5>
+                                    <p>أدوات التقييم التفاعلي تجعل عملية التقييم ممتعة وجذابة للطلاب، مما يزيد من مشاركتهم وتحفيزهم.</p>
+                                    <ul>
+                                        <li><strong>Kahoot:</strong> منصة للألعاب التعليمية والمسابقات التفاعلية</li>
+                                        <li><strong>Quizizz:</strong> أداة لإنشاء اختبارات تفاعلية مع نتائج فورية</li>
+                                        <li><strong>Mentimeter:</strong> منصة للعروض التفاعلية والتصويت المباشر</li>
+                                        <li><strong>Nearpod:</strong> أداة متكاملة للعروض التفاعلية والتقييم</li>
+                                    </ul>
+                                    <p>تتيح هذه الأدوات للمعلمين الحصول على تغذية راجعة فورية عن فهم الطلاب للمادة التعليمية.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-item">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="module-icon fas fa-video"></i>
+                        <span>إنشاء محتوى تعليمي تفاعلي</span>
+                    </div>
+                    <div class="module-toggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="module-content-inner">
+                        <h4>إنشاء محتوى تعليمي تفاعلي</h4>
+                        <p>تعلم كيفية تصميم وتطوير محتوى تعليمي جذاب باستخدام الوسائط المتعددة والأدوات التفاعلية.</p>
+                        
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-palette"></i>
+                                    <span>مبادئ تصميم المحتوى التعليمي</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>مبادئ تصميم المحتوى التعليمي</h5>
+                                    <p>تصميم المحتوى التعليمي الفعال يعتمد على مجموعة من المبادئ الأساسية التي تضمن وصول المعلومة بشكل واضح وجذاب:</p>
+                                    <ul>
+                                        <li><strong>مبدأ البساطة:</strong> تجنب التعقيد والتركيز على النقاط الأساسية</li>
+                                        <li><strong>مبدأ التنظيم:</strong> ترتيب المحتوى بشكل منطقي ومتسلسل</li>
+                                        <li><strong>مبدأ الجاذبية البصرية:</strong> استخدام الصور والألوان المناسبة</li>
+                                        <li><strong>مبدأ التفاعل:</strong> إشراك المتعلم في العملية التعليمية</li>
+                                        <li><strong>مبدأ التكرار:</strong> تعزيز التعلم through التكرار المدروس</li>
+                                    </ul>
+                                    <p>تطبيق هذه المبادئ يحسن من تجربة التعلم ويزيد من فعالية المحتوى التعليمي.</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-film"></i>
+                                    <span>إنشاء فيديوهات تعليمية جذابة</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>إنشاء فيديوهات تعليمية جذابة</h5>
+                                    <p>الفيديو وسيلة فعالة لتقديم المحتوى التعليمي بشكل مشوق وسهل الفهم. لإنشاء فيديوهات تعليمية جذابة:</p>
+                                    <ul>
+                                        <li><strong>التخطيط الجيد:</strong> إعداد سيناريو واضح ومحدد</li>
+                                        <li><strong>جودة التقنية:</strong> استخدام كاميرا واضحة وصوت نقي</li>
+                                        <li><strong>التنوع البصري:</strong> دمج الصور والرسوم والشرائح</li>
+                                        <li><strong>التفاعل:</strong> إضافة أسئلة وأنشطة خلال الفيديو</li>
+                                        <li><strong>الاختصار:</strong> التركيز على المدة المناسبة (5-10 دقائق)</li>
+                                    </ul>
+                                    <p>يمكن استخدام أدوات مثل Camtasia, Adobe Premiere, أو حتى الهاتف الذكي لإنشاء فيديوهات تعليمية احترافية.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="page-content Course-section" id="Course-section-3">
+        <div class="course-header">
+            <div class="course-title">
+                <div class="course-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h2>إشراك الطلاب</h2>
+            </div>
+            <button class="back-btn">
+                <i class="fas fa-arrow-right"></i> العودة للكورسات
+            </button>
+        </div>
+
+        <div class="course-modules">
+
+            <div class="module-item">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="module-icon fas fa-brain"></i>
+                        <span>فهم دوافع الطلاب</span>
+                    </div>
+                    <div class="module-toggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="module-content-inner">
+                        <h4>فهم دوافع الطلاب</h4>
+                        <p>لفهم كيفية إشراك الطلاب بشكل فعال، يجب أولاً فهم دوافعهم واحتياجاتهم المختلفة.</p>
+                        
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-lightbulb"></i>
+                                    <span>نظريات الدافعية</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>نظريات الدافعية</h5>
+                                    <p>نظريات تساعد في فهم ما يحفز الطلاب على التعلم والمشاركة:</p>
+                                    <ul>
+                                        <li><strong>نظرية التوقع والقيمة:</strong> الطلاب يتعلمون عندما يتوقعون النجاح ويرون قيمة في المادة</li>
+                                        <li><strong>نظرية تحديد الذات:</strong> التركيز على الحاجة للاستقلالية والكفاءة والانتماء</li>
+                                        <li><strong>نظرية الهدف:</strong> أهمية وضع أهداف واضحة وقابلة للتحقيق</li>
+                                        <li><strong>الدافعية الداخلية والخارجية:</strong> فهم الفرق بين التعلم للاستمتاع والتعلم للمكافأة</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-rocket"></i>
+                                    <span>استراتيجيات تحفيز الطلاب</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>استراتيجيات تحفيز الطلاب</h5>
+                                    <p>تقنيات عملية لزيادة دافعية الطلاب للتعلم والمشاركة:</p>
+                                    <ul>
+                                        <li>ربط المحتوى بحياة الطلاب الواقعية</li>
+                                        <li>توفير خيارات وبدائل للطلاب</li>
+                                        <li>تقديم تغذية راجعة إيجابية ومستمرة</li>
+                                        <li>خلق بيئة تعلم آمنة وداعمة</li>
+                                        <li>استخدام القصص والأمثلة الواقعية</li>
+                                        <li>تشجيع الفضول والاستكشاف</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-item">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="module-icon fas fa-hand-paper"></i>
+                        <span>استراتيجيات المشاركة النشطة</span>
+                    </div>
+                    <div class="module-toggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="module-content-inner">
+                        <h4>استراتيجيات المشاركة النشطة</h4>
+                        <p>المشاركة النشطة للطلاب هي مفتاح نجاح العملية التعليمية وتحقيق الأهداف التعليمية.</p>
+                        
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-search"></i>
+                                    <span>التعلم القائم على الاستقصاء</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>التعلم القائم على الاستقصاء</h5>
+                                    <p>نهج تعليمي يشجع الطلاب على طرح الأسئلة والبحث عن الإجابات بأنفسهم:</p>
+                                    <ul>
+                                        <li>بدء الدرس بأسئلة محفزة للتفكير</li>
+                                        <li>تشجيع الطلاب على طرح أسئلتهم الخاصة</li>
+                                        <li>توفير مصادر متنوعة للبحث والاستكشاف</li>
+                                        <li>توجيه الطلاب دون تقديم الإجابات الجاهزة</li>
+                                        <li>تشجيع التفكير النقدي والتحليلي</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-comments"></i>
+                                    <span>المناقشات الصفية الموجهة</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>المناقشات الصفية الموجهة</h5>
+                                    <p>تقنيات لإدارة مناقشات صفية فعالة تشجع جميع الطلاب على المشاركة:</p>
+                                    <ul>
+                                        <li>تحديد قواعد واضحة للمناقشة</li>
+                                        <li>استخدام أسئلة مفتوحة تحفز التفكير</li>
+                                        <li>توزيع فرص المشاركة بشكل عادل</li>
+                                        <li>تشجيع الاستماع النشط والاحترام المتبادل</li>
+                                        <li>تلخيص النقاط الرئيسية في نهاية المناقشة</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="page-content Course-section" id="Course-section-4">
+        <div class="course-header">
+            <div class="course-title">
+                <div class="course-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h2>تطوير التفكير النقدي</h2>
+            </div>
+            <button class="back-btn">
+                <i class="fas fa-arrow-right"></i> العودة للكورسات
+            </button>
+        </div>
+
+        <div class="course-modules">
+
+            <div class="module-item">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="module-icon fas fa-search"></i>
+                        <span>أساسيات التفكير النقدي</span>
+                    </div>
+                    <div class="module-toggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="module-content-inner">
+                        <h4>أساسيات التفكير النقدي</h4>
+                        <p>التفكير النقدي هو القدرة على تحليل المعلومات وتقييمها بشكل موضوعي ومنطقي.</p>
+                        
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-cogs"></i>
+                                    <span>مهارات التفكير النقدي الأساسية</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>مهارات التفكير النقدي الأساسية</h5>
+                                    <p>المهارات الأساسية التي تشكل أساس التفكير النقدي الفعال:</p>
+                                    <ul>
+                                        <li><strong>التحليل:</strong> تفكيك المعلومات إلى أجزاء لفهمها بشكل أفضل</li>
+                                        <li><strong>التقييم:</strong> الحكم على مصداقية وجودة المعلومات</li>
+                                        <li><strong>الاستدلال:</strong> استخلاص استنتاجات منطقية من المعلومات</li>
+                                        <li><strong>التفسير:</strong> فهم المعنى الحقيقي للمعلومات</li>
+                                        <li><strong>التفكير المنطقي:</strong> الربط بين الأفكار بشكل منطقي</li>
+                                        <li><strong>حل المشكلات:</strong> تطبيق التفكير النقدي في المواقف العملية</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-exclamation-triangle"></i>
+                                    <span>التعرف على المغالطات المنطقية</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>التعرف على المغالطات المنطقية</h5>
+                                    <p>المغالطات المنطقية هي أخطاء في التفكير والاستدلال يجب التعرف عليها وتجنبها:</p>
+                                    <ul>
+                                        <li><strong>مغالطة رجل القش:</strong> تحريف حجة الخصم لتسهيل دحضها</li>
+                                        <li><strong>مغالطة الاحتكام إلى السلطة:</strong> الادعاء بأن شيء صحيح لمجرد قول شخصية مرموقة له</li>
+                                        <li><strong>مغالطة التعميم المتسرع:</strong> استخلاص استنتاج عام من أمثلة قليلة</li>
+                                        <li><strong>مغالطة السبب الخاطئ:</strong> افتراض أن شيئاً سبب شيئاً آخر لمجرد حدوثهما معاً</li>
+                                        <li><strong>مغالطة النداء إلى العاطفة:</strong> استخدام العواطف بدلاً من الحجج المنطقية</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-item">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="module-icon fas fa-puzzle-piece"></i>
+                        <span>حل المشكلات المعقدة</span>
+                    </div>
+                    <div class="module-toggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="module-content-inner">
+                        <h4>حل المشكلات المعقدة</h4>
+                        <p>حل المشكلات المعقدة يتطلب تطبيق مهارات التفكير النقدي بشكل منهجي وإبداعي.</p>
+                        
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-tasks"></i>
+                                    <span>استراتيجيات منهجية لحل المشكلات</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>استراتيجيات منهجية لحل المشكلات</h5>
+                                    <p>خطوات منهجية يمكن اتباعها لحل المشكلات المعقدة بشكل فعال:</p>
+                                    <ul>
+                                        <li><strong>التعريف الدقيق للمشكلة:</strong> فهم طبيعة المشكلة ونطاقها</li>
+                                        <li><strong>جمع المعلومات:</strong> البحث عن جميع المعلومات ذات الصلة</li>
+                                        <li><strong>تحديد الأسباب الجذرية:</strong> تحليل الأسباب الأساسية للمشكلة</li>
+                                        <li><strong>توليد الحلول البديلة:</strong> التفكير في مجموعة متنوعة من الحلول الممكنة</li>
+                                        <li><strong>تقييم الحلول:</strong> تحليل إيجابيات وسلبيات كل حل</li>
+                                        <li><strong>اختيار وتنفيذ الحل:</strong> اختيار أفضل حل وتنفيذه</li>
+                                        <li><strong>التقييم والمتابعة:</strong> تقييم فعالية الحل وإجراء التعديلات اللازمة</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="nested-module">
+                            <div class="module-header">
+                                <div class="module-title">
+                                    <i class="module-icon fas fa-lightbulb"></i>
+                                    <span>التفكير الإبداعي في حل المشكلات</span>
+                                </div>
+                                <div class="module-toggle">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                            <div class="module-content">
+                                <div class="module-content-inner">
+                                    <h5>التفكير الإبداعي في حل المشكلات</h5>
+                                    <p>دمج التفكير الإبداعي مع التفكير النقدي لإيجاد حلول مبتكرة للمشكلات:</p>
+                                    <ul>
+                                        <li><strong>العصف الذهني:</strong> توليد أكبر عدد ممكن من الأفكار دون تقييم</li>
+                                        <li><strong>التفكير الجانبي:</strong> النظر للمشكلة من زوايا مختلفة وغير تقليدية</li>
+                                        <li><strong>القياس والاستعارة:</strong> استخدام التشبيهات من مجالات أخرى</li>
+                                        <li><strong>قلب الافتراضات:</strong> تحدي الافتراضات الأساسية حول المشكلة</li>
+                                        <li><strong>التفكير التصميمي:</strong> تبني منهجية المصممين في حل المشكلات</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- js -->
+
+<script src="main.js"></script>
+</body>
+</html>
